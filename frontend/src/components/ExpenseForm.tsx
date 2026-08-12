@@ -5,6 +5,7 @@ import { TextField, SelectBox, Button } from "../vibes";
 import { useExpenseForm } from "../hooks/useExpenseForm";
 import { fetchCategories } from "../services/api";
 import { CategoryModal } from "./CategoryModal";
+import { formatDate } from "../utils/expenseUtils";
 
 interface ExpenseFormProps {
   initialData?: Partial<ExpenseFormData>;
@@ -33,7 +34,6 @@ export function ExpenseForm({
       const apiCategories = await fetchCategories();
       if (apiCategories && apiCategories.length > 0) {
         const names = apiCategories.map((c) => c.name);
-        // Combine static categories and API categories, removing duplicates
         const combined = Array.from(new Set([...names, ...EXPENSE_CATEGORIES]));
         setCategories(combined);
       }
@@ -125,6 +125,7 @@ export function ExpenseForm({
         <TextField
           label="Date"
           type="date"
+          max={formatDate(new Date())}
           value={formData.date}
           onChange={(e) => handleChange("date", e.target.value)}
           error={errors.date}
