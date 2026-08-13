@@ -47,6 +47,30 @@ export async function fetchCategories(): Promise<
 }
 
 /**
+ * Create a new category
+ */
+export async function createCategory(
+  name: string,
+): Promise<{ id: number; name: string }> {
+  const response = await fetch(`${API_BASE_URL}/categories`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ category: { name } }),
+  });
+
+  if (!response.ok) {
+    const errorData = await response.json().catch(() => ({}));
+    throw new Error(
+      errorData.errors ? errorData.errors.join(", ") : "Failed to create category",
+    );
+  }
+
+  return response.json();
+}
+
+/**
  * Create a new expense
  */
 export async function createExpense(data: ExpenseFormData): Promise<Expense> {
@@ -70,7 +94,10 @@ export async function createExpense(data: ExpenseFormData): Promise<Expense> {
   });
 
   if (!response.ok) {
-    throw new Error("Failed to create expense");
+    const errorData = await response.json().catch(() => ({}));
+    throw new Error(
+      errorData.errors ? errorData.errors.join(", ") : "Failed to create expense",
+    );
   }
 
   return response.json();
@@ -92,7 +119,10 @@ export async function updateExpense(
   });
 
   if (!response.ok) {
-    throw new Error("Failed to update expense");
+    const errorData = await response.json().catch(() => ({}));
+    throw new Error(
+      errorData.errors ? errorData.errors.join(", ") : "Failed to update expense",
+    );
   }
 
   return response.json();
