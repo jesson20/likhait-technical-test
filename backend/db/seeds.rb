@@ -1,7 +1,7 @@
 # Clear existing data
 puts "Clearing existing data..."
-Expense.destroy_all
-Category.destroy_all
+Expense.delete_all
+Category.delete_all
 
 # Create categories
 puts "Creating categories..."

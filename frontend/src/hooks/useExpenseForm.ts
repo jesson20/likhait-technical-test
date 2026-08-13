@@ -35,6 +35,8 @@ export function useExpenseForm({ initialData, onSubmit }: UseExpenseFormProps) {
 
     if (!formData.amount || Number(formData.amount) <= 0) {
       newErrors.amount = "Amount must be greater than 0";
+    } else if (Number(formData.amount) > 99999999.99) {
+      newErrors.amount = "Amount must be less than or equal to $99,999,999.99";
     }
 
     if (!formData.description.trim()) {
